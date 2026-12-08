@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/nestor-home/nestor-satellite-template-typescript/compare/v0.2.2...v0.3.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* wake the microphone on Enter or a person's action ([#53](https://github.com/nestor-home/nestor-satellite-template-typescript/issues/53))
+
+### Features
+
+* wake the microphone on Enter or a person's action ([#53](https://github.com/nestor-home/nestor-satellite-template-typescript/issues/53)) ([7e7b54e](https://github.com/nestor-home/nestor-satellite-template-typescript/commit/7e7b54ee3abe7a9932fb347cdf75d1f5e60918e3))
+
 ## [0.2.2](https://github.com/nestor-home/nestor-satellite-template-typescript/compare/v0.2.1...v0.2.2) (2026-12-08)
 
 
