@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/nestor-home/nestor-satellite-template-typescript/compare/v0.2.1...v0.2.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @nestor-home/satellite to v0.8.0 ([#55](https://github.com/nestor-home/nestor-satellite-template-typescript/issues/55)) ([836ea6c](https://github.com/nestor-home/nestor-satellite-template-typescript/commit/836ea6c1900675fd0f0c6710e2504d3e148af75c))
+
 ## [0.2.1](https://github.com/nestor-home/nestor-satellite-template-typescript/compare/v0.2.0...v0.2.1) (2026-11-17)
 
 
