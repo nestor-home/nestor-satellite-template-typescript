@@ -2,9 +2,10 @@
  * The satellite against the Nestor server's black-box conformance suite.
  *
  * The published server's `nestor satellites conformance`, run through uvx at the version in
- * `.nestor-version`, launches the built `my-satellite run` once per scenario, without a sound card:
- * pairing with a device code and an enrollment code, refused codes, rate limits, identify, acks,
- * text, audio both ways and reconnection. Run with `pnpm conformance`; raise `.nestor-version` to check
+ * `.nestor-version`, launches the built `my-satellite run` once per scenario, without a sound card
+ * (a humming recorder, `hum.mjs`, stands for the microphone): pairing with a device code and an
+ * enrollment code, refused codes, rate limits, identify, acks, text, audio both ways, waking and
+ * sleeping, and reconnection. Run with `pnpm conformance`; raise `.nestor-version` to check
  * against a newer server.
  */
 
@@ -41,7 +42,7 @@ it("passes the server's conformance suite", async () => {
   const { code, output } = await conformance([
     ...SATELLITE,
     "--input",
-    "none",
+    `node ${join(ROOT, "test/hum.mjs")}`,
     "--output",
     "none",
     "--token-file",
@@ -50,7 +51,10 @@ it("passes the server's conformance suite", async () => {
   expect(output).not.toMatch(/^FAIL/m);
   for (const check of [
     "PASS  receives the core's audio (A1, A2)",
-    "PASS  sends its microphone audio (A1, A2)",
+    "PASS  sends only silence before it is woken (W1)",
+    "PASS  ignores intent.listen when it has not just played the core's voice (W5)",
+    "PASS  confirms intent.listen right after the core's voice and sends its microphone audio (A1, W5)",
+    "PASS  sends only silence again once told to sleep (W4)",
     "PASS  acknowledges intent.text within 1 s",
     "PASS  reconnects with the same token after the core closes its link (L5)",
     "PASS  pairs with the enrollment code of NESTOR_PAIRING_URI, no code typed (P3, P4)",

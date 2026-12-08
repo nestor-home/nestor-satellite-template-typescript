@@ -8,9 +8,14 @@
  * `NESTOR_PAIRING_URI` / `NESTOR_PAIRING_CODE`), else it says a device code on its speaker and logs
  * it, to type in Nestor. The token is then kept in `~/.config/my-satellite/<id>.json`, and later runs
  * reconnect with it.
+ *
+ * Its microphone goes to Nestor only once woken: with `--enter-to-talk`, an empty line wakes it and
+ * another cuts it off; otherwise only right after a question Nestor asks aloud. Plug a wake word
+ * (`wakeWord` in `build()`) to wake it by voice.
  */
 
 import { hostname } from "node:os";
+import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import { IDENTIFY, type Logger, Manifest, ProtocolError, Satellite } from "@nestor-home/satellite";
 import {
@@ -60,6 +65,7 @@ Options:
                         (default: ${DEFAULT_INPUT})
   --output <command>    player reading raw 48 kHz s16le mono PCM, or "none" to drop the audio
                         (default: ${DEFAULT_OUTPUT})
+  --enter-to-talk       an empty line wakes it (its microphone goes to Nestor), another cuts it off
   --locale <tag>        the language it speaks to people: en, fr (default: $LC_ALL, $LANG…)
   -v, --verbose         say what happens
   -h, --help            show this help`;
@@ -71,6 +77,7 @@ export interface Arguments {
   readonly tokenFile: string;
   readonly input: string;
   readonly output: string;
+  readonly enterToTalk: boolean;
   /** The enrollment code a person gave (canonical form), if any. */
   readonly enrollment: string | undefined;
   readonly locale: readonly string[];
@@ -96,6 +103,7 @@ export function parse(argv: readonly string[], env: Environment = process.env): 
       "token-file": { type: "string" },
       input: { type: "string" },
       output: { type: "string" },
+      "enter-to-talk": { type: "boolean" },
       "pairing-uri": { type: "string" },
       "pairing-code": { type: "string" },
       locale: { type: "string" },
@@ -125,6 +133,7 @@ export function parse(argv: readonly string[], env: Environment = process.env): 
     tokenFile: values["token-file"] ?? `~/.config/${NAME}/${id}.json`,
     input: values.input ?? DEFAULT_INPUT,
     output: values.output ?? DEFAULT_OUTPUT,
+    enterToTalk: values["enter-to-talk"] ?? false,
     enrollment: provisioning?.enrollment,
     locale: values.locale === undefined ? languagesFromEnv(env) : [values.locale],
     verbose: values.verbose ?? false,
@@ -151,8 +160,19 @@ export function build(args: Arguments, logger: Logger): Satellite {
     // none) and logged.
     pairing: { enrollment: args.enrollment },
     body: light,
+    // TODO(hardware): a button wakes it with `satellite.wake()`, as `talk()` does on Enter; to wake it by voice,
+    // give a `wakeWord` (the SDK's `WakeWord` interface: a keyword spotter running on the device).
     locale: args.locale,
     logger,
+  });
+}
+
+/** With `--enter-to-talk`: an empty line wakes the satellite, or cuts it off when awake. */
+function talk(satellite: Satellite, signal: AbortSignal): void {
+  const lines = createInterface({ input: process.stdin, terminal: false });
+  signal.addEventListener("abort", () => lines.close(), { once: true });
+  lines.on("line", () => {
+    if (!satellite.cancel()) satellite.wake(); // refused: the satellite says why
   });
 }
 
@@ -173,11 +193,14 @@ export async function main(argv: readonly string[]): Promise<number> {
     console.log(USAGE);
     return 0;
   }
-  const satellite = build(args, consoleLogger(args.verbose));
+  const logger = consoleLogger(args.verbose);
+  const satellite = build(args, logger);
   const stopping = new AbortController();
   const stop = () => stopping.abort();
   process.once("SIGINT", stop);
   process.once("SIGTERM", stop);
+  if (args.enterToTalk) talk(satellite, stopping.signal);
+  else if (args.input !== "none") logger.warn(satellite.messages.format("no-trigger"));
   try {
     await satellite.run(stopping.signal);
     return 0;
@@ -187,5 +210,6 @@ export async function main(argv: readonly string[]): Promise<number> {
   } finally {
     process.off("SIGINT", stop);
     process.off("SIGTERM", stop);
+    stopping.abort();
   }
 }

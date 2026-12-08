@@ -9,12 +9,17 @@
  * hardware from a timer or a worker of your own.
  */
 
-import type { Behavior, Body } from "@nestor-home/satellite";
+import type { Behavior, Body, Waking } from "@nestor-home/satellite";
 
 export class Light implements Body {
   behavior(behavior: Behavior): void {
     // TODO(hardware): show the assistant's attitude (idle, listening, thinking, speaking) until the next.
     console.log(`light: ${behavior}`);
+  }
+
+  waking(state: Waking): void {
+    // TODO(hardware): show when the microphone goes to Nestor (`awake`) and when it does not (`asleep`).
+    console.log(`light: ${state}`);
   }
 
   identify(): void {
