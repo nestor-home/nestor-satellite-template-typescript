@@ -3,8 +3,8 @@
 A working [Nestor](https://nestorhome.dev) satellite to start your own device from: a microphone,
 a speaker and a status light, in Node, on the
 [`@nestor-home/satellite`](https://www.npmjs.com/package/@nestor-home/satellite) SDK. It pairs with
-a Nestor server, holds one WebSocket link to it, streams audio both ways over WebRTC, prints the
-assistant's words, shows its attitude and blinks when a person looks for it. Its CI runs the server's conformance suite on every change.
+a Nestor server, holds one WebSocket link to it, streams audio both ways over WebRTC once woken,
+prints the assistant's words, shows its attitude and blinks when a person looks for it. Its CI runs the server's conformance suite on every change.
 
 The light is printed: replace it with your hardware, and keep the rest.
 
@@ -61,10 +61,15 @@ The first run pairs, then keeps its token in `~/.config/my-satellite/<id>.json`;
 need the server's address:
 
 ```bash
-pnpm start run --core http://nestor.local:8471 --room salon
+pnpm start run --core http://nestor.local:8471 --room salon --enter-to-talk
 ```
 
-Run like this without a pairing URI, an unpaired device says a 6-digit code on its speaker and logs
+Its microphone goes to Nestor only once woken; asleep, it sends silence. With `--enter-to-talk`,
+Enter wakes it and Enter again cuts it off; Nestor puts it back to sleep once it has answered, and
+may keep listening right after a question it asked aloud. Without a trigger, it warns at start:
+nothing wakes it but those questions.
+
+Run without a pairing URI, an unpaired device says a 6-digit code on its speaker and logs
 it: type it in the admin, or `nestor satellites approve <code>` on the server.
 `NESTOR_PAIRING_URI` works instead of `--pairing-uri`; `--input none --output none` runs without a
 sound card; `pnpm start run --help` lists the rest. After a change, `pnpm build` again.
@@ -73,8 +78,8 @@ sound card; `pnpm start run --help` lists the rest. After a change, `pnpm build`
 
 Look for `TODO(hardware)`:
 
-- `src/light.ts`: the body. `behavior` (idle, listening, thinking, speaking), `identify` and `show`
-  (the assistant's words) print; drive your LEDs, screen or motors there. Calls must return at
+- `src/light.ts`: the body. `behavior` (idle, listening, thinking, speaking), `waking` (asleep or
+  awake: whether the microphone goes to Nestor), `identify` and `show` (the assistant's words) print; drive your LEDs, screen or motors there. Calls must return at
   once: keep the state and animate from a timer of your own.
 - `src/cli.ts`, `DEFAULT_INPUT` and `DEFAULT_OUTPUT`: the commands that record and play raw 48 kHz
   16-bit mono PCM (`--input`, `--output` override them). Or write an `AudioSource` / `AudioSink`.
@@ -83,6 +88,9 @@ Look for `TODO(hardware)`:
   `@nestor-home/satellite/node`: `audio.capture`, `audio.playback`), `text.display`
   (`text.display`) and `text.input` (`text.input`, then `satellite.sendText(…)`). Without a screen,
   drop `text`.
+- `src/cli.ts`, `build()`: what wakes it. A button calls `satellite.wake()` (and `satellite.cancel()`
+  to cut it off), as `--enter-to-talk` does. To wake it by voice, give a `wakeWord`: the SDK's
+  `WakeWord` interface, a keyword spotter of your choice running on the device (the SDK bundles none).
 
 The manifest names the software the device runs (`src/version.ts`): your package and its version,
 kept equal to `package.json` by release-please. To let a person update the device from the admin,
@@ -94,7 +102,7 @@ of that package).
 | `IDENTIFY` (`device.identify`)                 | `identify()`                                  |
 | `EXPRESSION` (`expression.emotion`)            | `expression(expression, intensity)`           |
 | `HEAD_MOTION` (`motion.head`)                  | `beat()`                                      |
-| `SPEECH_ACTIVITY` (`audio.speech_activity`)    | `satellite.speechActivity(active)`            |
+| `SPEECH_ACTIVITY` (`audio.speech_activity`)    | a `vad` (the SDK's `VoiceActivity` interface) |
 | `PERSON_DETECTION` (`vision.person_detection`) | `satellite.personDetected(count, confidence)` |
 
 A screen shows the device code with `pairing.display`; a keypad takes enrollment codes with
@@ -111,8 +119,9 @@ pnpm conformance
 `pnpm conformance` builds the command and runs the server's
 [conformance suite](https://nestorhome.dev/docs/satellites/conformance/) against it, through uvx
 ([uv](https://docs.astral.sh/uv/) must be installed) at the version in `.nestor-version`: it
-launches `my-satellite run --input none --output none` once per scenario and checks pairing,
-refused codes, identify, acks, text, audio and reconnection. CI runs both on every pull request, on
+launches `my-satellite run` once per scenario, with a humming recorder (`test/hum.mjs`) for a
+microphone and `--output none`, and checks pairing, refused codes, identify, acks, text, audio,
+waking and sleeping, and reconnection. CI runs both on every pull request, on
 Node 22, 24 and 26. `pnpm format` fixes the formatting.
 
 `pnpm install` also installs a pre-push hook ([lefthook](https://github.com/evilmartians/lefthook), `lefthook.yml`): Biome
