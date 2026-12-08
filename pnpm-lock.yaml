@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@nestor-home/satellite':
-        specifier: 0.7.0
-        version: 0.7.0(@roamhq/wrtc@0.10.0)
+        specifier: 0.8.0
+        version: 0.8.0(@roamhq/wrtc@0.10.0)
       '@roamhq/wrtc':
         specifier: 0.10.0
         version: 0.10.0
@@ -293,8 +293,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@nestor-home/satellite@0.7.0':
-    resolution: {integrity: sha512-70O2G9ofdnzqFmZ6zMi6JYCnTujN4kRiSS58lKMzzm4QLpfIgXT5PnlZv5lfTwErJcaXgjcYKY3Z6txdd+nyqg==}
+  '@nestor-home/satellite@0.8.0':
+    resolution: {integrity: sha512-24hhmIdHrgm2+gv9jLonuthIF1piMhFdVugjwFnOh/WR0DXincW4vhcLMfcFLQoRvvazKNKFXlCM2d7OLG5Lwg==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -960,7 +960,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@nestor-home/satellite@0.7.0(@roamhq/wrtc@0.10.0)':
+  '@nestor-home/satellite@0.8.0(@roamhq/wrtc@0.10.0)':
     dependencies:
       '@fluent/bundle': 0.19.1
     optionalDependencies:
