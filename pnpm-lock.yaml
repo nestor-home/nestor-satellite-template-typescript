@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@nestor-home/satellite':
-        specifier: 0.9.0
-        version: 0.9.0(@roamhq/wrtc@0.10.0)
+        specifier: 0.11.0
+        version: 0.11.0(@roamhq/wrtc@0.10.0)
       '@roamhq/wrtc':
         specifier: 0.10.0
         version: 0.10.0
@@ -279,6 +279,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@cfworker/json-schema@4.1.8':
+    resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
+
   '@fluent/bundle@0.19.1':
     resolution: {integrity: sha512-SWJLZrPamDPsJlFFOW1nkgN0j0rbPbmSdmK0XAoXlyqKieLtMVl4vzng3aR5pwKoUx0scug8+YY2oct3fdfy9A==}
     engines: {node: '>=18.0.0', npm: '>=7.0.0'}
@@ -293,8 +296,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@nestor-home/satellite@0.9.0':
-    resolution: {integrity: sha512-Q13ssl3EgFhpgeeG682scHxy3mJ4f56j6maG4E6BL5k7+TBfoJ76XRcKorqoeYadRtfRb+qhJHZbUEB/Yhk1Ug==}
+  '@nestor-home/satellite@0.11.0':
+    resolution: {integrity: sha512-C9zPgNOb+sa8sm1OO3fQ37BrAiOFrJoevjawWfvFjW13hIRdw0yJQnoy1in1LWUi9/82iDZVj9iaKKovxxKyqQ==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -952,6 +955,8 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
 
+  '@cfworker/json-schema@4.1.8': {}
+
   '@fluent/bundle@0.19.1': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
@@ -963,8 +968,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@nestor-home/satellite@0.9.0(@roamhq/wrtc@0.10.0)':
+  '@nestor-home/satellite@0.11.0(@roamhq/wrtc@0.10.0)':
     dependencies:
+      '@cfworker/json-schema': 4.1.8
       '@fluent/bundle': 0.19.1
     optionalDependencies:
       '@roamhq/wrtc': 0.10.0
