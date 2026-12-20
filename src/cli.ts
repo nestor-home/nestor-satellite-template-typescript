@@ -11,7 +11,7 @@
  *
  * Its microphone goes to Nestor only once woken: with `--enter-to-talk`, an empty line wakes it and
  * another cuts it off; otherwise only right after a question Nestor asks aloud. Plug a wake word
- * (`wakeWord` in `build()`) to wake it by voice.
+ * (`wakeWord` in `build()`) to wake it on the household's word.
  */
 
 import { hostname } from "node:os";
@@ -161,7 +161,8 @@ export function build(args: Arguments, logger: Logger): Satellite {
     pairing: { enrollment: args.enrollment },
     body: light,
     // TODO(hardware): a button wakes it with `satellite.wake()`, as `talk()` does on Enter; to wake it by voice,
-    // give a `wakeWord` (the SDK's `WakeWord` interface: a keyword spotter running on the device).
+    // give a `wakeWord`: `keywordWakeWord()` from `@nestor-home/satellite/keywords` (with the `sherpa-onnx`
+    // package) listens for the household's word.
     locale: args.locale,
     logger,
   });

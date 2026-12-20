@@ -78,9 +78,11 @@ sound card; `pnpm start run --help` lists the rest. After a change, `pnpm build`
 
 Look for `TODO(hardware)`:
 
-- `src/light.ts`: the body. `behavior` (idle, listening, thinking, speaking), `waking` (asleep or
-  awake: whether the microphone goes to Nestor), `identify` and `show` (the assistant's words) print; drive your LEDs, screen or motors there. Calls must return at
-  once: keep the state and animate from a timer of your own.
+- `src/light.ts`: the body. `behavior` (idle, listening, thinking, speaking), `engaged` (what
+  occupies the device: `voice` when its microphone goes to Nestor, a call, a camera view, a tool
+  call), `acknowledge` (a quick action succeeded), `identify` and `show` (the assistant's words)
+  print; drive your LEDs, screen or motors there. Calls must return at once: keep the state and
+  animate from a timer of your own.
 - `src/cli.ts`, `DEFAULT_INPUT` and `DEFAULT_OUTPUT`: the commands that record and play raw 48 kHz
   16-bit mono PCM (`--input`, `--output` override them). Or write an `AudioSource` / `AudioSink`.
 - `src/cli.ts`, `build()`: the manifest and the satellite. Declare only what the body and sensors
@@ -89,8 +91,9 @@ Look for `TODO(hardware)`:
   (`text.display`) and `text.input` (`text.input`, then `satellite.sendText(…)`). Without a screen,
   drop `text`.
 - `src/cli.ts`, `build()`: what wakes it. A button calls `satellite.wake()` (and `satellite.cancel()`
-  to cut it off), as `--enter-to-talk` does. To wake it by voice, give a `wakeWord`: the SDK's
-  `WakeWord` interface, a keyword spotter of your choice running on the device (the SDK bundles none).
+  to cut it off), as `--enter-to-talk` does. To wake it on the household's word, give a `wakeWord`:
+  `keywordWakeWord()` from `@nestor-home/satellite/keywords` (add the `sherpa-onnx` package), or
+  your own `WakeWord`.
 
 The manifest names the software the device runs (`src/version.ts`): your package and its version,
 kept equal to `package.json` by release-please. To let a person update the device from the admin,

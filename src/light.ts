@@ -9,7 +9,7 @@
  * hardware from a timer or a worker of your own.
  */
 
-import type { Behavior, Body, Waking } from "@nestor-home/satellite";
+import type { Behavior, Body, Use } from "@nestor-home/satellite";
 
 export class Light implements Body {
   behavior(behavior: Behavior): void {
@@ -17,9 +17,16 @@ export class Light implements Body {
     console.log(`light: ${behavior}`);
   }
 
-  waking(state: Waking): void {
-    // TODO(hardware): show when the microphone goes to Nestor (`awake`) and when it does not (`asleep`).
-    console.log(`light: ${state}`);
+  engaged(uses: ReadonlySet<Use>): void {
+    // TODO(hardware): show that the device is busy while anything occupies it: `voice` (awake, its
+    // microphone goes to Nestor), a `call`, a `live` view, a `snapshot`, a `tool` call. Rest when empty.
+    console.log(`light: ${uses.size === 0 ? "resting" : [...uses].join(", ")}`);
+  }
+
+  acknowledge(): void {
+    // TODO(hardware): a quick action Nestor took succeeded: flash briefly, no words. The SDK also
+    // plays its bundled chime on the speaker.
+    console.log("light: done");
   }
 
   identify(): void {
