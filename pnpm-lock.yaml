@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@nestor-home/satellite':
-        specifier: 0.11.1
-        version: 0.11.1(@roamhq/wrtc@0.10.0)
+        specifier: 0.14.1
+        version: 0.14.1(@roamhq/wrtc@0.10.0)
       '@roamhq/wrtc':
         specifier: 0.10.0
         version: 0.10.0
@@ -279,8 +279,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cfworker/json-schema@4.1.9':
-    resolution: {integrity: sha512-H7IlKgkw7PsiKYpvVEPPZgQAv7kEKuobC4LWVdOW3REgcedGVx214jIwIOWlLSIrKl7497rUlr8upIZG5YqPRQ==}
+  '@cfworker/json-schema@4.2.0':
+    resolution: {integrity: sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw==}
 
   '@fluent/bundle@0.19.1':
     resolution: {integrity: sha512-SWJLZrPamDPsJlFFOW1nkgN0j0rbPbmSdmK0XAoXlyqKieLtMVl4vzng3aR5pwKoUx0scug8+YY2oct3fdfy9A==}
@@ -296,8 +296,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@nestor-home/satellite@0.11.1':
-    resolution: {integrity: sha512-+WUL3ECiubmQRgtScoR53j6HuPObhouZhLm/MSK03stEov1yxNm/rC8jgPg7nZF6VVSDtb5Z2flvN7bEJ/QFww==}
+  '@nestor-home/satellite@0.14.1':
+    resolution: {integrity: sha512-r/f6evt5HRYLsGVjGgu7akaYg08/8M/zPh1A6Y30S74otsY9+QSSCsE9bgmOQoK9hlZdAnqbRmFThAAWpEROeA==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -961,7 +961,7 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.12':
     optional: true
 
-  '@cfworker/json-schema@4.1.9': {}
+  '@cfworker/json-schema@4.2.0': {}
 
   '@fluent/bundle@0.19.1': {}
 
@@ -974,9 +974,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@nestor-home/satellite@0.11.1(@roamhq/wrtc@0.10.0)':
+  '@nestor-home/satellite@0.14.1(@roamhq/wrtc@0.10.0)':
     dependencies:
-      '@cfworker/json-schema': 4.1.9
+      '@cfworker/json-schema': 4.2.0
       '@fluent/bundle': 0.19.1
     optionalDependencies:
       '@roamhq/wrtc': 0.10.0
